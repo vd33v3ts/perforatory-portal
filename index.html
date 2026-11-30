@@ -304,11 +304,16 @@ body.portal-modal-open { overflow: hidden; }
 
 .today-answer {
   margin: 18px 0; padding: clamp(22px, 3.8vw, 34px);
-  border: 2px solid rgba(245, 203, 120, .55); border-radius: 22px;
-  background: linear-gradient(145deg, rgba(16, 25, 68, .92), rgba(8, 14, 40, .96));
-  box-shadow: 0 14px 44px rgba(0,0,0,.55), 0 0 30px rgba(245, 203, 120, .2);
+  border: 2px solid rgba(255, 220, 105, .9); border-radius: 22px;
+  background: linear-gradient(145deg, rgba(75, 53, 12, .72), rgba(30, 25, 48, .96) 58%, rgba(12, 18, 45, .96));
+  box-shadow: 0 14px 44px rgba(0,0,0,.55), 0 0 26px rgba(255, 214, 75, .36), 0 0 54px rgba(245, 203, 120, .2), inset 0 1px 0 rgba(255, 245, 190, .18);
   text-align: center;
 }
+.today-answer:has(.today-answer-content) { background: linear-gradient(145deg, rgba(110, 78, 12, .78), rgba(46, 34, 20, .95) 48%, rgba(12, 18, 45, .96)); }
+.today-answer-content { padding: 8px; }
+.today-answer-content h3 { text-shadow: 0 0 18px rgba(255, 224, 105, .28); }
+.today-answer .answer-large-text { background: linear-gradient(145deg, rgba(78, 55, 10, .72), rgba(28, 23, 45, .9)); border-color: rgba(255, 221, 100, .75); border-left-color: #ffdf62; box-shadow: inset 0 1px 0 rgba(255,255,255,.1), 0 8px 26px rgba(0,0,0,.3), 0 0 20px rgba(255,214,75,.14); }
+.today-answer .publication-date { background: rgba(255, 218, 90, .22); border-color: rgba(255, 225, 125, .65); color: #ffe98d; }
 .answer-label {
   color: var(--gold); font-size: 14px; font-weight: 900; letter-spacing: .15em; margin-bottom: 16px; text-transform: uppercase;
 }
@@ -800,7 +805,7 @@ footer {
         </div>
 
         <div class="immunity-admin-card">
-          <h3>📝 Добавить или изменить ответ иммунитета</h3>
+          <h3>📝 Опубликовать вопрос и ответ иммунитета</h3>
           <form id="publicAnswerForm" class="admin-form">
             <input type="hidden" id="immAnswerRow" value="">
             <label class="admin-field">День иммунитета (текущая активная неделя)
@@ -812,11 +817,11 @@ footer {
               </select>
             </label>
             <input type="hidden" id="immAnswerDate" value="">
-            <label class="admin-field">Заголовок ответа
-              <input id="immAnswerTitle" type="text" placeholder="Например: Ответ на вопрос викторины">
+            <label class="admin-field">Вопрос (будет заголовком опубликованного ответа)
+              <input id="immAnswerTitle" type="text" placeholder="Например: Сколько этажей в ТЦ?">
             </label>
-            <label class="admin-field">Текст ответа
-              <textarea id="immAnswerText" placeholder="Полный текст ответа иммунитета…" required></textarea>
+            <label class="admin-field">Ответ на вопрос
+              <textarea id="immAnswerText" placeholder="Например: 2" required></textarea>
             </label>
             <div style="text-align:center;">
               <button class="button button-primary" type="submit" id="immAnswerSaveBtn">Опубликовать ответ</button>
@@ -1307,7 +1312,7 @@ async function loadPortal() {
 
     renderProjects(combined);
     renderHistory(data.history || []);
-    renderStatus(data.status || {});
+    renderStatus(data.status || {}, !!(data.immunity && data.immunity.todayAnswer));
     renderNavigation(data.navigation || []);
   } catch (err) { console.warn('Фоновое обновление:', err); }
 }
@@ -2732,7 +2737,7 @@ function openImmunityStatusModal() {
 }
 
 let portalClockTimer = null;
-function updatePortalTimers(status) {
+function updatePortalTimers(status, answerPublished) {
   let refreshedForExpiry = false;
   const tick = () => {
     const now = Date.now();
@@ -2745,7 +2750,10 @@ function updatePortalTimers(status) {
     const immEl = $('immunityCountdown');
     const immState = $('immunityTimerState');
     if (immEl) {
-      if (status.immunityOpen && status.immunityEndsAt > now) {
+      if (answerPublished) {
+        immEl.textContent = 'Ответ опубликован';
+        if (immState) { immState.textContent = '✨ ОТВЕТ НА СЕГОДНЯ ГОТОВ'; immState.className = 'timer-chip-state is-open'; }
+      } else if (status.immunityOpen && status.immunityEndsAt > now) {
         immEl.textContent = 'До закрытия: ' + formatRemaining(status.immunityEndsAt - now);
         if (immState) { immState.textContent = '🟢 ИММУНИТЕТ ОТКРЫТ'; immState.className = 'timer-chip-state is-open'; }
       } else {
@@ -2784,9 +2792,9 @@ function formatRemaining(ms) {
   return (d ? d + ' д. ' : '') + [h, m, sec].map(x => String(x).padStart(2, '0')).join(':');
 }
 
-function renderStatus(status) {
+function renderStatus(status, answerPublished) {
   $('immunityLink').href = status.immunityUrl || '#';
-  updatePortalTimers(status);
+  updatePortalTimers(status, !!answerPublished);
   $('immunityLink').classList.toggle('is-disabled', !status.immunityOpen);
   $('answeredButton').disabled = !status.immunityOpen;
   $('immunityStatus').textContent = status.immunityOpen ? 'Сейчас открыт ' + status.periodLabel + '.' : 'Сейчас иммунитет закрыт.';
@@ -2862,10 +2870,11 @@ function openNavigationEditor() {
   const box = document.createElement('div');
   box.innerHTML = `
     <h3 style="color:var(--gold);text-align:center;margin-top:0;">✦ Информация для участников</h3>
-    <p class="muted">Автор: <b>Wezy Allinvain</b>. Здесь можно менять содержание справки, которую участники открывают кнопкой «?». Технические настройки навигации скрыты.</p>
+    <p class="muted">Автор: <b>Wezy Allinvain</b>. Здесь можно менять содержание справки и ссылку на иммунитет.</p>
     <label class="admin-field">Заголовок справки<input id="guideTitleEdit" maxlength="80"></label>
     <label class="admin-field">Краткое описание кнопки<input id="guideDescriptionEdit" maxlength="180"></label>
     <label class="admin-field">Текст инструкции для участников<textarea id="guideTextEdit" rows="14" style="min-height:260px;"></textarea></label>
+    <label class="admin-field">Ссылка кнопки «Открыть иммунитет»<input id="immunityUrlEdit" type="url" placeholder="https://vk.cc/…"></label>
     <div class="message" id="guideSaveMessage"></div>
     <div style="text-align:center;margin:12px 0 24px;"><button class="button button-primary" type="button" id="saveGuideInfo">Сохранить инструкцию</button></div>
     <div style="text-align:center;margin-top:20px;"><button class="button button-quiet" type="button" onclick="closePortalModal()">Закрыть</button></div>
@@ -2873,6 +2882,7 @@ function openNavigationEditor() {
   box.querySelector('#guideTitleEdit').value = guideItem.title || 'Навигация по сайту';
   box.querySelector('#guideDescriptionEdit').value = guideItem.description || '';
   box.querySelector('#guideTextEdit').value = guideItem.guideText || '';
+  box.querySelector('#immunityUrlEdit').value = latestPortalData?.status?.immunityUrl || 'https://vk.cc/d4t1jG';
   openPortalModal(box, 'Редактор информации сайта', true);
   const saveMsg = box.querySelector('#guideSaveMessage');
   box.querySelector('#saveGuideInfo').onclick = async () => {
@@ -2882,8 +2892,11 @@ function openNavigationEditor() {
         description: box.querySelector('#guideDescriptionEdit').value.trim(),
         icon: '❔', guideText: box.querySelector('#guideTextEdit').value
       }) : ({...x, ...(x.id === 'articlesSection' ? {icon:'📰'} : {})}));
-      const result = await apiCallPost('navigationSave', { token: wezyNavigationToken, items: JSON.stringify(items) });
-      latestPortalData.navigation = result.items || items; renderNavigation(latestPortalData.navigation);
+      const result = await apiCallPost('navigationSave', { token: wezyNavigationToken, items: JSON.stringify(items), immunityUrl: box.querySelector('#immunityUrlEdit').value.trim() });
+      latestPortalData.navigation = result.items || items;
+      if (latestPortalData.status) latestPortalData.status.immunityUrl = result.immunityUrl || box.querySelector('#immunityUrlEdit').value.trim();
+      renderNavigation(latestPortalData.navigation);
+      $('immunityLink').href = latestPortalData.status.immunityUrl || '#';
       saveMsg.textContent = 'Инструкция сохранена.'; saveMsg.className = 'message success';
     } catch (e) { saveMsg.textContent = e.message || 'Ошибка сохранения.'; saveMsg.className = 'message error'; }
   };
