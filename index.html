@@ -669,67 +669,6 @@ footer {
 .quiz-archive-main{min-width:0}.quiz-archive-main-head{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;padding:18px 20px;margin-bottom:14px;border:1px solid rgba(245,203,120,.25);border-radius:18px;background:linear-gradient(145deg,rgba(22,29,68,.94),rgba(16,15,46,.95));box-shadow:0 8px 24px rgba(0,0,0,.25)}.quiz-archive-main-head h3{margin:4px 0;color:var(--gold);font-size:22px}.quiz-archive-main-head p{margin:0;color:var(--muted);font-size:13px}.quiz-archive-eyebrow{font-size:10px;letter-spacing:.18em;color:#b6a6e9;font-weight:900}.quiz-archive-question-list{display:grid;gap:13px}.quiz-archive-question{margin:0;padding:16px 18px}.quiz-archive-question .project-overview-header{margin-bottom:12px}.quiz-archive-question-text{font-size:16px;font-weight:800;line-height:1.5;color:#fff;margin:8px 0 14px;white-space:pre-wrap}.quiz-archive-answer{display:flex;align-items:center;gap:12px;padding:10px 12px;margin:7px 0;border:1px solid rgba(186,174,255,.2);border-radius:12px;background:rgba(6,12,33,.56);color:var(--text)}.quiz-archive-answer.is-correct{border-color:rgba(130,220,164,.65);background:rgba(35,105,70,.2);color:#d7ffe5}.quiz-answer-check{width:30px;height:30px;flex:0 0 30px;display:grid;place-items:center;border:2px solid rgba(186,174,255,.45);border-radius:8px;font-size:23px;font-weight:900;color:#9ff0b9}.quiz-archive-answer.is-correct .quiz-answer-check{border-color:#8de2aa;background:rgba(70,170,105,.22)}.quiz-answer-legend{font-size:11px;color:#9fe3b5;margin-top:10px}.quiz-editor-option{display:grid!important;grid-template-columns:34px 100px minmax(0,1fr)!important;gap:10px!important;align-items:center}.quiz-editor-option input[type=checkbox]{appearance:none;width:30px;height:30px;margin:0;border:2px solid rgba(186,174,255,.55);border-radius:8px;background:rgba(5,10,30,.7);cursor:pointer;display:grid;place-items:center}.quiz-editor-option input[type=checkbox]::after{content:'✓';font-size:23px;font-weight:900;color:#10251a;transform:scale(0);transition:transform .12s}.quiz-editor-option input[type=checkbox]:checked{background:#9de6b3;border-color:#b8ffd0}.quiz-editor-option input[type=checkbox]:checked::after{transform:scale(1)}.quiz-check-label{font-size:12px;color:var(--muted)}
 @media(max-width:760px){.quiz-archive-shell{grid-template-columns:1fr}.quiz-archive-sidebar{order:0}.quiz-date-picker{grid-template-columns:repeat(2,minmax(0,1fr))}.quiz-date-row{display:block}.quiz-date-row small{display:block;margin-top:4px}.quiz-archive-main-head{align-items:flex-start}.quiz-editor-option{grid-template-columns:34px 78px minmax(0,1fr)!important}}
 
-
-/* Обновлённая компактная тема портала */
-:root {
-  --navy:#071126; --navy-2:#101d3a; --panel:rgba(13,24,49,.94);
-  --panel-border:rgba(173,190,224,.18); --text:#f4f6fb; --muted:#aebbd2;
-  --gold:#e8c477; --blue:#91b8ee; --green:#9be0bc; --red:#f29baa;
-}
-body {
-  background:radial-gradient(ellipse at 50% -18%,rgba(50,76,125,.36),transparent 54%),
-             linear-gradient(160deg,#070e1e 0%,#0b1730 52%,#11172b 100%);
-  background-attachment:fixed;
-}
-.winter-snow,.winter-lights-big,.winter-snowman { display:none !important; }
-.site-header { padding:24px 16px 8px; }
-.brand-name { font-size:clamp(28px,5vw,48px); letter-spacing:.12em; }
-.brand-name span { animation:none !important; color:#e7d5a5; text-shadow:none; }
-.brand-caption,.eyebrow { color:#b8c8e3; text-shadow:none; letter-spacing:.2em; }
-.container { width:min(1120px,94%); margin:12px auto 44px; }
-.panel { border-radius:17px; padding:clamp(15px,2.2vw,22px); margin-bottom:13px;
-  box-shadow:0 12px 32px rgba(0,0,0,.24); backdrop-filter:blur(8px); }
-.welcome-timers { gap:12px; margin:18px auto 8px; }
-.timer-chip { flex:1 1 280px; padding:16px 18px; border-radius:17px;
-  border-color:rgba(232,196,119,.3); box-shadow:0 9px 24px rgba(0,0,0,.25); }
-.timer-chip:hover { transform:translateY(-2px); box-shadow:0 12px 28px rgba(0,0,0,.3); }
-.timer-chip-icon { font-size:36px; margin-bottom:7px; filter:none; }
-.timer-chip-val { font-size:clamp(23px,3vw,30px); text-shadow:none; }
-.section-grid { grid-template-columns:repeat(auto-fit,minmax(175px,1fr)); gap:12px; margin:18px 0 22px; }
-.section-card,.section-card.card-imm,.section-card.card-art,.section-card.card-cook,
-.section-card.events-nav-card,.section-card.archive-nav-card,.section-card.quiz-archive-nav-card {
-  grid-column:auto; min-height:138px; padding:17px 13px; gap:8px; border-radius:16px;
-  background:linear-gradient(145deg,rgba(23,39,70,.96),rgba(14,26,49,.98));
-  box-shadow:0 7px 18px rgba(0,0,0,.22); border-color:rgba(173,190,224,.17);
-}
-.section-card:hover { transform:translateY(-2px); box-shadow:0 10px 22px rgba(0,0,0,.28); border-color:rgba(232,196,119,.55); }
-.section-emoji { font-size:40px; filter:none; }
-.section-card strong { font-size:14px; }
-.section-card small { font-size:12px; }
-.portal-modal { background:rgba(2,7,17,.78); backdrop-filter:blur(8px); }
-.portal-modal-dialog { background:#0c1830; border-color:rgba(173,190,224,.2); border-radius:19px;
-  box-shadow:0 22px 70px rgba(0,0,0,.55); }
-.portal-modal-title { color:#ead39d; font-size:clamp(21px,3vw,28px); }
-.today-answer { box-shadow:0 10px 28px rgba(0,0,0,.3); }
-.help-fab { box-shadow:0 4px 14px rgba(0,0,0,.28); }
-.button { border-radius:11px; }
-@media(max-width:600px) {
-  .section-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; }
-  .section-card,.section-card.card-imm,.section-card.card-art,.section-card.card-cook,
-  .section-card.events-nav-card,.section-card.archive-nav-card,.section-card.quiz-archive-nav-card { min-height:124px; }
-  .section-emoji { font-size:34px; }
-  .portal-modal { padding:7px; }
-  .portal-modal-dialog { width:100%; max-height:96vh; padding:18px 14px; }
-}
-.custom-section-body { white-space:pre-wrap; line-height:1.75; color:var(--text); overflow-wrap:anywhere; }
-.custom-section-link { margin-top:16px; }
-.nav-editor-list { display:grid; gap:9px; margin:14px 0; }
-.nav-editor-item { display:flex; align-items:center; justify-content:space-between; gap:12px;
-  padding:11px 13px; border:1px solid var(--panel-border); border-radius:12px; background:rgba(5,12,27,.45); }
-.nav-editor-item strong { display:block; }
-.nav-editor-item small { color:var(--muted); }
-.nav-editor-form { border:1px solid rgba(232,196,119,.28); border-radius:14px; padding:15px; margin-top:12px; background:rgba(4,11,26,.42); }
-
 </style>
 </head>
 <body>
@@ -782,7 +721,9 @@ body {
         <div class="welcome-top"><span class="eyebrow">ЛИЧНЫЙ КАБИНЕТ</span></div>
         <h1>Привет, <span id="userName"></span>!</h1>
         <p>Здесь собраны ответы иммунитета, статьи, печенье судьбы и актуальные ивенты проектов.</p>
-        <div class="welcome-bottom">Рады видеть тебя снова</div>
+        <div class="welcome-bottom">Рады видеть тебя снова
+          <button id="wezyAddSectionButton" class="button button-primary" type="button" onclick="openWezyCreateSection()" hidden style="margin-left:12px;padding:7px 13px;font-size:13px;vertical-align:middle;">＋ Добавить окно</button>
+        </div>
 
         <div class="welcome-timers">
           <div class="timer-chip">
@@ -1250,6 +1191,8 @@ function showPortal(user) {
   $('registration').hidden = true;
   $('portal').hidden = false;
   $('userName').textContent = user.name;
+  const wezyAddButton = $('wezyAddSectionButton');
+  if (wezyAddButton) wezyAddButton.hidden = String(user.name || '').trim().toLowerCase() !== 'wezy allinvain';
   $('loginButton').disabled = false;
   populateManualParticipants();
   
@@ -2886,7 +2829,8 @@ $('siteHelpButton')?.addEventListener('click', openSiteGuide);
 
 function renderNavigation(items) {
   const nav = document.querySelector('.section-grid');
-  if (!nav || !Array.isArray(items)) return;
+  if (!nav || !Array.isArray(items) || !items.length) return;
+  // Справка теперь всегда открывается круглой кнопкой ? в углу, а не карточкой.
   const visible = items.filter(item => item && item.enabled !== false && item.action !== 'guide');
   nav.replaceChildren();
   visible.forEach(item => {
@@ -2915,21 +2859,78 @@ function renderNavigation(items) {
     nav.appendChild(button);
   });
 }
-
 function openCustomSectionModal(item) {
   const box = document.createElement('div');
   const body = document.createElement('div');
-  body.className = 'custom-section-body';
+  body.style.cssText = 'white-space:pre-wrap;line-height:1.75;color:var(--text);font-size:15px;';
   body.textContent = item.customContent || 'В этом разделе пока нет информации.';
   box.appendChild(body);
   if (item.customLink && /^https?:\/\//i.test(item.customLink)) {
     const link = document.createElement('a');
-    link.className = 'button button-primary custom-section-link';
-    link.href = item.customLink; link.target = '_blank'; link.rel = 'noopener';
-    link.textContent = 'Открыть ссылку ↗'; box.appendChild(link);
+    link.className = 'button button-primary'; link.href = item.customLink;
+    link.target = '_blank'; link.rel = 'noopener'; link.textContent = 'Открыть ссылку ↗';
+    box.appendChild(link);
   }
   openPortalModal(box, item.title || 'Раздел');
 }
+
+async function openWezyCreateSection() {
+  if (!currentUser || String(currentUser.name || '').trim().toLowerCase() !== 'wezy allinvain') return;
+  try {
+    if (!wezyNavigationToken) {
+      const password = prompt('Создание нового окна. Введите пароль автора Wezy Allinvain:');
+      if (!password) return;
+      const auth = await apiCall('wezyLogin', { password });
+      wezyNavigationToken = auth.token || '';
+    }
+    const box = document.createElement('div');
+    box.innerHTML = `
+      <h3 style="color:var(--gold);text-align:center;margin-top:0;">＋ Новое окно</h3>
+      <p class="muted" style="text-align:center;">Создайте отдельный раздел портала. Он появится среди основных разделов и будет открываться в собственном окне.</p>
+      <label class="admin-field">Название окна<input id="newPortalSectionTitle" type="text" maxlength="80" placeholder="Например, Правила"></label>
+      <label class="admin-field">Иконка / эмодзи<input id="newPortalSectionIcon" type="text" maxlength="8" value="✦"></label>
+      <label class="admin-field">Краткое описание<input id="newPortalSectionDescription" type="text" maxlength="180" placeholder="Что находится внутри"></label>
+      <label class="admin-field">Содержание окна<textarea id="newPortalSectionContent" rows="8" maxlength="12000" placeholder="Введите текст раздела"></textarea></label>
+      <label class="admin-field">Дополнительная ссылка (необязательно)<input id="newPortalSectionLink" type="url" placeholder="https://..."></label>
+      <div class="message" id="newPortalSectionMessage"></div>
+      <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:12px;">
+        <button class="button button-primary" type="button" id="saveNewPortalSection">Создать окно</button>
+        <button class="button button-quiet" type="button" onclick="closePortalModal()">Отмена</button>
+      </div>`;
+    openPortalModal(box, 'Создание нового окна', true);
+    box.querySelector('#saveNewPortalSection').onclick = async () => {
+      const save = box.querySelector('#saveNewPortalSection');
+      const msg = box.querySelector('#newPortalSectionMessage');
+      const title = box.querySelector('#newPortalSectionTitle').value.trim();
+      const link = box.querySelector('#newPortalSectionLink').value.trim();
+      if (!title) { msg.textContent = 'Введите название окна.'; msg.className = 'message error'; return; }
+      if (link && !/^https?:\/\//i.test(link)) { msg.textContent = 'Ссылка должна начинаться с http:// или https://.'; msg.className = 'message error'; return; }
+      save.disabled = true; msg.textContent = 'Сохраняем…'; msg.className = 'message';
+      try {
+        const items = [...(latestPortalData?.navigation || [])];
+        items.push({
+          id: 'custom_' + Date.now().toString(36), action: 'custom',
+          icon: box.querySelector('#newPortalSectionIcon').value.trim() || '✦',
+          title, description: box.querySelector('#newPortalSectionDescription').value.trim(),
+          customContent: box.querySelector('#newPortalSectionContent').value,
+          customLink: link, enabled: true
+        });
+        const result = await apiCallPost('navigationSave', {
+          token: wezyNavigationToken, items: JSON.stringify(items),
+          immunityUrl: latestPortalData?.status?.immunityUrl || '',
+          cookieUrl: latestPortalData?.status?.cookieUrl || ''
+        });
+        latestPortalData.navigation = result.items || items;
+        renderNavigation(latestPortalData.navigation);
+        closePortalModal();
+      } catch (e) {
+        msg.textContent = e.message || 'Не удалось создать окно.'; msg.className = 'message error';
+        save.disabled = false;
+      }
+    };
+  } catch (e) { alert(e.message || 'Не удалось выполнить вход автора.'); }
+}
+
 let wezyNavigationToken = '';
 let wezyKeyBuffer = '';
 const WEZY_SECRET_SEQUENCE = 'WEZY';
@@ -2951,139 +2952,46 @@ window.addEventListener('keydown', async event => {
 });
 
 function openNavigationEditor() {
-  const navigation = [...(latestPortalData?.navigation || [])];
-  const guideItem = navigation.find(x => x.action === 'guide') || {};
+  const guideItem = (latestPortalData?.navigation || []).find(x => x.action === 'guide') || {};
   const box = document.createElement('div');
   box.innerHTML = `
-    <h3 style="color:var(--gold);text-align:center;margin-top:0;">✦ Настройка разделов портала</h3>
-    <p class="muted">Автор: <b>Wezy Allinvain</b>. Здесь можно менять ссылки и создавать собственные окна-разделы.</p>
-    <div class="nav-editor-form">
-      <h3 style="margin:0 0 10px;color:var(--gold);">Основные ссылки</h3>
-      <label class="admin-field">Заголовок справки<input id="guideTitleEdit" maxlength="80"></label>
-      <label class="admin-field">Краткое описание справки<input id="guideDescriptionEdit" maxlength="180"></label>
-      <label class="admin-field">Текст инструкции<textarea id="guideTextEdit" rows="5"></textarea></label>
-      <label class="admin-field">Ссылка на иммунитет<input id="immunityUrlEdit" type="url" placeholder="https://..."></label>
-      <label class="admin-field">Ссылка на печенье судьбы<input id="cookieUrlEdit" type="url" placeholder="https://..."></label>
-    </div>
-    <div class="nav-editor-form">
-      <h3 style="margin:0 0 10px;color:var(--gold);">Мои разделы</h3>
-      <p class="muted" style="margin:0 0 10px;">Создайте отдельную карточку. При нажатии на неё откроется новое окно с вашим текстом и ссылкой.</p>
-      <div id="customSectionsList" class="nav-editor-list"></div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        <button class="button button-secondary" type="button" id="newCustomSectionBtn">＋ Создать раздел</button>
-      </div>
-      <div id="customSectionForm" hidden>
-        <div class="nav-editor-form">
-          <h3 id="customSectionFormTitle" style="margin:0 0 10px;color:var(--gold);">Новый раздел</h3>
-          <label class="admin-field">Название раздела<input id="customSectionTitle" maxlength="80" placeholder="Например, Правила"></label>
-          <label class="admin-field">Иконка / эмодзи<input id="customSectionIcon" maxlength="8" value="✦"></label>
-          <label class="admin-field">Краткое описание<input id="customSectionDescription" maxlength="180" placeholder="Что находится внутри"></label>
-          <label class="admin-field">Содержание окна<textarea id="customSectionContent" rows="7" maxlength="12000" placeholder="Введите текст раздела"></textarea></label>
-          <label class="admin-field">Дополнительная ссылка (необязательно)<input id="customSectionLink" type="url" placeholder="https://..."></label>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button class="button button-primary" type="button" id="saveCustomSectionBtn">Добавить раздел</button>
-            <button class="button button-quiet" type="button" id="cancelCustomSectionBtn">Отмена</button>
-          </div>
-        </div>
-      </div>
-    </div>
+    <h3 style="color:var(--gold);text-align:center;margin-top:0;">✦ Информация для участников</h3>
+    <p class="muted">Автор: <b>Wezy Allinvain</b>. Здесь можно менять содержание справки и ссылку на иммунитет.</p>
+    <label class="admin-field">Заголовок справки<input id="guideTitleEdit" maxlength="80"></label>
+    <label class="admin-field">Краткое описание кнопки<input id="guideDescriptionEdit" maxlength="180"></label>
+    <label class="admin-field">Текст инструкции для участников<textarea id="guideTextEdit" rows="14" style="min-height:260px;"></textarea></label>
+    <label class="admin-field">Ссылка кнопки «Открыть иммунитет»<input id="immunityUrlEdit" type="url" placeholder="https://vk.cc/…"></label>
+    <label class="admin-field">Ссылка кнопки «Печенье судьбы»<input id="cookieUrlEdit" type="url" placeholder="https://..."></label>
     <div class="message" id="guideSaveMessage"></div>
-    <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:14px;">
-      <button class="button button-primary" type="button" id="saveGuideInfo">Сохранить настройки</button>
-      <button class="button button-quiet" type="button" onclick="closePortalModal()">Закрыть</button>
-    </div>
+    <div style="text-align:center;margin:12px 0 24px;"><button class="button button-primary" type="button" id="saveGuideInfo">Сохранить инструкцию</button></div>
+    <div style="text-align:center;margin-top:20px;"><button class="button button-quiet" type="button" onclick="closePortalModal()">Закрыть</button></div>
   `;
   box.querySelector('#guideTitleEdit').value = guideItem.title || 'Навигация по сайту';
   box.querySelector('#guideDescriptionEdit').value = guideItem.description || '';
   box.querySelector('#guideTextEdit').value = guideItem.guideText || '';
   box.querySelector('#immunityUrlEdit').value = latestPortalData?.status?.immunityUrl || 'https://vk.cc/d4t1jG';
   box.querySelector('#cookieUrlEdit').value = latestPortalData?.status?.cookieUrl || '';
-
-  let editingId = '';
-  const list = box.querySelector('#customSectionsList');
-  const form = box.querySelector('#customSectionForm');
-  const field = id => box.querySelector('#' + id);
-  const customItems = () => navigation.filter(x => x.action === 'custom');
-
-  const renderCustomList = () => {
-    list.replaceChildren();
-    const items = customItems();
-    if (!items.length) {
-      const empty = document.createElement('p'); empty.className = 'muted'; empty.textContent = 'Пока нет собственных разделов.'; list.append(empty); return;
-    }
-    items.forEach(item => {
-      const row = document.createElement('div'); row.className = 'nav-editor-item';
-      const info = document.createElement('div');
-      const name = document.createElement('strong'); name.textContent = (item.icon || '✦') + ' ' + item.title;
-      const desc = document.createElement('small'); desc.textContent = item.description || 'Без описания';
-      info.append(name, desc);
-      const actions = document.createElement('div'); actions.style.cssText = 'display:flex;gap:6px;flex-wrap:wrap;';
-      const edit = document.createElement('button'); edit.type='button'; edit.className='button button-quiet'; edit.textContent='Изменить';
-      edit.onclick = () => fillCustomForm(item);
-      const remove = document.createElement('button'); remove.type='button'; remove.className='button button-danger'; remove.textContent='Удалить';
-      remove.onclick = () => { if (!confirm('Удалить раздел «' + item.title + '»?')) return; const at=navigation.findIndex(x=>x.id===item.id); if(at>=0) navigation.splice(at,1); renderCustomList(); };
-      actions.append(edit, remove); row.append(info, actions); list.append(row);
-    });
-  };
-  const fillCustomForm = item => {
-    editingId = item?.id || '';
-    field('customSectionFormTitle').textContent = editingId ? 'Изменить раздел' : 'Новый раздел';
-    field('customSectionTitle').value = item?.title || '';
-    field('customSectionIcon').value = item?.icon || '✦';
-    field('customSectionDescription').value = item?.description || '';
-    field('customSectionContent').value = item?.customContent || '';
-    field('customSectionLink').value = item?.customLink || '';
-    field('saveCustomSectionBtn').textContent = editingId ? 'Сохранить раздел' : 'Добавить раздел';
-    form.hidden = false;
-  };
-  renderCustomList();
-  field('newCustomSectionBtn').onclick = () => fillCustomForm(null);
-  field('cancelCustomSectionBtn').onclick = () => { form.hidden = true; editingId = ''; };
-  field('saveCustomSectionBtn').onclick = () => {
-    const title = field('customSectionTitle').value.trim();
-    const link = field('customSectionLink').value.trim();
-    if (!title) { alert('Введите название раздела.'); return; }
-    if (link && !/^https?:\/\//i.test(link)) { alert('Ссылка должна начинаться с http:// или https://.'); return; }
-    const item = {
-      id: editingId || ('custom_' + Date.now().toString(36)),
-      action: 'custom', icon: field('customSectionIcon').value.trim() || '✦',
-      title, description: field('customSectionDescription').value.trim(),
-      customContent: field('customSectionContent').value,
-      customLink: link, enabled: true
-    };
-    const at = navigation.findIndex(x => x.id === item.id);
-    if (at >= 0) navigation[at] = item; else navigation.push(item);
-    editingId = ''; form.hidden = true; renderCustomList();
-  };
-
-  openPortalModal(box, 'Редактор портала', true);
+  openPortalModal(box, 'Редактор информации сайта', true);
   const saveMsg = box.querySelector('#guideSaveMessage');
-  field('saveGuideInfo').onclick = async () => {
-    const saveButton = field('saveGuideInfo');
-    saveButton.disabled = true; saveMsg.textContent = 'Сохраняем…';
+  box.querySelector('#saveGuideInfo').onclick = async () => {
     try {
-      const items = navigation.map(x => x.action === 'guide' ? ({
-        ...x, title: field('guideTitleEdit').value.trim() || 'Навигация по сайту',
-        description: field('guideDescriptionEdit').value.trim(),
-        icon: '❔', guideText: field('guideTextEdit').value
+      const items = (latestPortalData?.navigation || []).map(x => x.action === 'guide' ? ({...x,
+        title: box.querySelector('#guideTitleEdit').value.trim() || 'Навигация по сайту',
+        description: box.querySelector('#guideDescriptionEdit').value.trim(),
+        icon: '❔', guideText: box.querySelector('#guideTextEdit').value
       }) : ({...x, ...(x.id === 'articlesSection' ? {icon:'📰'} : {})}));
-      const immunityUrl = field('immunityUrlEdit').value.trim();
-      const cookieUrl = field('cookieUrlEdit').value.trim();
-      const result = await apiCallPost('navigationSave', {
-        token: wezyNavigationToken, items: JSON.stringify(items), immunityUrl, cookieUrl
-      });
+      const result = await apiCallPost('navigationSave', { token: wezyNavigationToken, items: JSON.stringify(items), immunityUrl: box.querySelector('#immunityUrlEdit').value.trim(), cookieUrl: box.querySelector('#cookieUrlEdit').value.trim() });
       latestPortalData.navigation = result.items || items;
       if (latestPortalData.status) {
-        latestPortalData.status.immunityUrl = result.immunityUrl || immunityUrl;
-        latestPortalData.status.cookieUrl = result.cookieUrl || cookieUrl;
+        latestPortalData.status.immunityUrl = result.immunityUrl || box.querySelector('#immunityUrlEdit').value.trim();
+        latestPortalData.status.cookieUrl = result.cookieUrl || box.querySelector('#cookieUrlEdit').value.trim();
       }
       renderNavigation(latestPortalData.navigation);
-      if ($('immunityLink')) $('immunityLink').href = latestPortalData.status?.immunityUrl || '#';
-      saveMsg.textContent = 'Настройки и разделы сохранены.'; saveMsg.className = 'message success';
-    } catch (e) {
-      saveMsg.textContent = e.message || 'Ошибка сохранения.'; saveMsg.className = 'message error';
-    } finally { saveButton.disabled = false; }
+      $('immunityLink').href = latestPortalData.status.immunityUrl || '#';
+      saveMsg.textContent = 'Инструкция сохранена.'; saveMsg.className = 'message success';
+    } catch (e) { saveMsg.textContent = e.message || 'Ошибка сохранения.'; saveMsg.className = 'message error'; }
   };
+
 }
 
 async function openQuizArchiveModal() {
