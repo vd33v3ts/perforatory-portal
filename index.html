@@ -721,9 +721,7 @@ footer {
         <div class="welcome-top"><span class="eyebrow">ЛИЧНЫЙ КАБИНЕТ</span></div>
         <h1>Привет, <span id="userName"></span>!</h1>
         <p>Здесь собраны ответы иммунитета, статьи, печенье судьбы и актуальные ивенты проектов.</p>
-        <div class="welcome-bottom">Рады видеть тебя снова
-          <button id="wezyAddSectionButton" class="button button-primary" type="button" onclick="openWezyCreateSection()" hidden style="margin-left:12px;padding:7px 13px;font-size:13px;vertical-align:middle;">＋ Добавить окно</button>
-        </div>
+        <div class="welcome-bottom">Рады видеть тебя снова</div>
 
         <div class="welcome-timers">
           <div class="timer-chip">
@@ -1191,8 +1189,6 @@ function showPortal(user) {
   $('registration').hidden = true;
   $('portal').hidden = false;
   $('userName').textContent = user.name;
-  const wezyAddButton = $('wezyAddSectionButton');
-  if (wezyAddButton) wezyAddButton.hidden = String(user.name || '').trim().toLowerCase() !== 'wezy allinvain';
   $('loginButton').disabled = false;
   populateManualParticipants();
   
@@ -2830,7 +2826,7 @@ $('siteHelpButton')?.addEventListener('click', openSiteGuide);
 function renderNavigation(items) {
   const nav = document.querySelector('.section-grid');
   if (!nav || !Array.isArray(items) || !items.length) return;
-  // Справка теперь всегда открывается круглой кнопкой ? в углу, а не карточкой.
+  // Сохраняем исходную сетку и карточки портала; добавляем только пользовательские окна.
   const visible = items.filter(item => item && item.enabled !== false && item.action !== 'guide');
   nav.replaceChildren();
   visible.forEach(item => {
@@ -2858,79 +2854,70 @@ function renderNavigation(items) {
     });
     nav.appendChild(button);
   });
+
+  // Кнопка добавления находится прямо в личном кабинете и видна только Wezy Allinvain.
+  if (currentUser && currentUser.name === 'Wezy Allinvain') {
+    const add = document.createElement('button');
+    add.type = 'button'; add.className = 'section-card';
+    add.innerHTML = '<span class="section-emoji">＋</span><strong>Добавить окно</strong><small>Создать новый раздел</small>';
+    add.addEventListener('click', openCustomSectionCreator);
+    nav.appendChild(add);
+  }
 }
+
 function openCustomSectionModal(item) {
   const box = document.createElement('div');
-  const body = document.createElement('div');
-  body.style.cssText = 'white-space:pre-wrap;line-height:1.75;color:var(--text);font-size:15px;';
-  body.textContent = item.customContent || 'В этом разделе пока нет информации.';
-  box.appendChild(body);
+  const content = document.createElement('div');
+  content.style.cssText = 'white-space:pre-wrap;line-height:1.75;color:var(--text);font-size:15px;';
+  content.textContent = item.customContent || 'В этом разделе пока нет информации.';
+  box.appendChild(content);
   if (item.customLink && /^https?:\/\//i.test(item.customLink)) {
     const link = document.createElement('a');
-    link.className = 'button button-primary'; link.href = item.customLink;
-    link.target = '_blank'; link.rel = 'noopener'; link.textContent = 'Открыть ссылку ↗';
-    box.appendChild(link);
+    link.href = item.customLink; link.target = '_blank'; link.rel = 'noopener';
+    link.className = 'button button-primary'; link.style.marginTop = '18px';
+    link.textContent = 'Открыть ссылку'; box.appendChild(link);
   }
   openPortalModal(box, item.title || 'Раздел');
 }
 
-async function openWezyCreateSection() {
-  if (!currentUser || String(currentUser.name || '').trim().toLowerCase() !== 'wezy allinvain') return;
+async function openCustomSectionCreator() {
   try {
-    if (!wezyNavigationToken) {
-      const password = prompt('Создание нового окна. Введите пароль автора Wezy Allinvain:');
-      if (!password) return;
-      const auth = await apiCall('wezyLogin', { password });
-      wezyNavigationToken = auth.token || '';
-    }
+    const password = prompt('Создание раздела доступно автору Wezy Allinvain. Введите пароль автора:');
+    if (!password) return;
+    const auth = await apiCall('wezyLogin', { password });
+    wezyNavigationToken = auth.token || '';
     const box = document.createElement('div');
     box.innerHTML = `
       <h3 style="color:var(--gold);text-align:center;margin-top:0;">＋ Новое окно</h3>
-      <p class="muted" style="text-align:center;">Создайте отдельный раздел портала. Он появится среди основных разделов и будет открываться в собственном окне.</p>
-      <label class="admin-field">Название окна<input id="newPortalSectionTitle" type="text" maxlength="80" placeholder="Например, Правила"></label>
-      <label class="admin-field">Иконка / эмодзи<input id="newPortalSectionIcon" type="text" maxlength="8" value="✦"></label>
-      <label class="admin-field">Краткое описание<input id="newPortalSectionDescription" type="text" maxlength="180" placeholder="Что находится внутри"></label>
-      <label class="admin-field">Содержание окна<textarea id="newPortalSectionContent" rows="8" maxlength="12000" placeholder="Введите текст раздела"></textarea></label>
-      <label class="admin-field">Дополнительная ссылка (необязательно)<input id="newPortalSectionLink" type="url" placeholder="https://..."></label>
-      <div class="message" id="newPortalSectionMessage"></div>
-      <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:12px;">
-        <button class="button button-primary" type="button" id="saveNewPortalSection">Создать окно</button>
-        <button class="button button-quiet" type="button" onclick="closePortalModal()">Отмена</button>
-      </div>`;
-    openPortalModal(box, 'Создание нового окна', true);
-    box.querySelector('#saveNewPortalSection').onclick = async () => {
-      const save = box.querySelector('#saveNewPortalSection');
-      const msg = box.querySelector('#newPortalSectionMessage');
-      const title = box.querySelector('#newPortalSectionTitle').value.trim();
-      const link = box.querySelector('#newPortalSectionLink').value.trim();
-      if (!title) { msg.textContent = 'Введите название окна.'; msg.className = 'message error'; return; }
-      if (link && !/^https?:\/\//i.test(link)) { msg.textContent = 'Ссылка должна начинаться с http:// или https://.'; msg.className = 'message error'; return; }
-      save.disabled = true; msg.textContent = 'Сохраняем…'; msg.className = 'message';
+      <label class="admin-field">Название раздела<input id="customSectionTitle" maxlength="80" placeholder="Например: Новости"></label>
+      <label class="admin-field">Иконка / эмодзи<input id="customSectionIcon" maxlength="12" value="✦" placeholder="✦"></label>
+      <label class="admin-field">Краткое описание<input id="customSectionDescription" maxlength="180" placeholder="Краткое описание раздела"></label>
+      <label class="admin-field">Содержание окна<textarea id="customSectionContent" rows="10" style="min-height:180px;" placeholder="Текст, который увидят участники"></textarea></label>
+      <label class="admin-field">Дополнительная ссылка (необязательно)<input id="customSectionLink" type="url" placeholder="https://..."></label>
+      <div class="message" id="customSectionMessage"></div>
+      <div style="text-align:center;margin-top:12px;"><button class="button button-primary" type="button" id="saveCustomSection">Создать окно</button><button class="button button-quiet" type="button" onclick="closePortalModal()">Отмена</button></div>
+    `;
+    openPortalModal(box, 'Создание нового раздела', true);
+    box.querySelector('#saveCustomSection').onclick = async () => {
+      const title = box.querySelector('#customSectionTitle').value.trim();
+      const message = box.querySelector('#customSectionMessage');
+      if (!title) { message.textContent = 'Укажите название раздела.'; message.className = 'message error'; return; }
+      const link = box.querySelector('#customSectionLink').value.trim();
+      if (link && !/^https?:\/\//i.test(link)) { message.textContent = 'Ссылка должна начинаться с http:// или https://.'; message.className = 'message error'; return; }
+      const items = (latestPortalData?.navigation || []).filter(x => x.action !== 'guide');
+      items.push({ id:'', action:'custom', icon:box.querySelector('#customSectionIcon').value.trim() || '✦', title,
+        description:box.querySelector('#customSectionDescription').value.trim(),
+        customContent:box.querySelector('#customSectionContent').value, customLink:link, enabled:true });
       try {
-        const items = [...(latestPortalData?.navigation || [])];
-        items.push({
-          id: 'custom_' + Date.now().toString(36), action: 'custom',
-          icon: box.querySelector('#newPortalSectionIcon').value.trim() || '✦',
-          title, description: box.querySelector('#newPortalSectionDescription').value.trim(),
-          customContent: box.querySelector('#newPortalSectionContent').value,
-          customLink: link, enabled: true
-        });
-        const result = await apiCallPost('navigationSave', {
-          token: wezyNavigationToken, items: JSON.stringify(items),
-          immunityUrl: latestPortalData?.status?.immunityUrl || '',
-          cookieUrl: latestPortalData?.status?.cookieUrl || ''
-        });
+        const result = await apiCallPost('navigationSave', { token:wezyNavigationToken, items:JSON.stringify(items) });
         latestPortalData.navigation = result.items || items;
         renderNavigation(latestPortalData.navigation);
-        closePortalModal();
-      } catch (e) {
-        msg.textContent = e.message || 'Не удалось создать окно.'; msg.className = 'message error';
-        save.disabled = false;
-      }
+        message.textContent = 'Новое окно добавлено на сайт.'; message.className = 'message success';
+        setTimeout(() => closePortalModal(), 700);
+      } catch (e) { message.textContent = e.message || 'Не удалось создать раздел.'; message.className = 'message error'; }
     };
-  } catch (e) { alert(e.message || 'Не удалось выполнить вход автора.'); }
+  } catch (e) { alert(e.message || 'Не удалось подтвердить права автора.'); }
 }
-
 let wezyNavigationToken = '';
 let wezyKeyBuffer = '';
 const WEZY_SECRET_SEQUENCE = 'WEZY';
@@ -2961,7 +2948,7 @@ function openNavigationEditor() {
     <label class="admin-field">Краткое описание кнопки<input id="guideDescriptionEdit" maxlength="180"></label>
     <label class="admin-field">Текст инструкции для участников<textarea id="guideTextEdit" rows="14" style="min-height:260px;"></textarea></label>
     <label class="admin-field">Ссылка кнопки «Открыть иммунитет»<input id="immunityUrlEdit" type="url" placeholder="https://vk.cc/…"></label>
-    <label class="admin-field">Ссылка кнопки «Печенье судьбы»<input id="cookieUrlEdit" type="url" placeholder="https://..."></label>
+    <label class="admin-field">Ссылка на печенье судьбы<input id="cookieUrlEdit" type="url" placeholder="https://..."></label>
     <div class="message" id="guideSaveMessage"></div>
     <div style="text-align:center;margin:12px 0 24px;"><button class="button button-primary" type="button" id="saveGuideInfo">Сохранить инструкцию</button></div>
     <div style="text-align:center;margin-top:20px;"><button class="button button-quiet" type="button" onclick="closePortalModal()">Закрыть</button></div>
@@ -2982,10 +2969,7 @@ function openNavigationEditor() {
       }) : ({...x, ...(x.id === 'articlesSection' ? {icon:'📰'} : {})}));
       const result = await apiCallPost('navigationSave', { token: wezyNavigationToken, items: JSON.stringify(items), immunityUrl: box.querySelector('#immunityUrlEdit').value.trim(), cookieUrl: box.querySelector('#cookieUrlEdit').value.trim() });
       latestPortalData.navigation = result.items || items;
-      if (latestPortalData.status) {
-        latestPortalData.status.immunityUrl = result.immunityUrl || box.querySelector('#immunityUrlEdit').value.trim();
-        latestPortalData.status.cookieUrl = result.cookieUrl || box.querySelector('#cookieUrlEdit').value.trim();
-      }
+      if (latestPortalData.status) { latestPortalData.status.immunityUrl = result.immunityUrl || box.querySelector('#immunityUrlEdit').value.trim(); latestPortalData.status.cookieUrl = result.cookieUrl || box.querySelector('#cookieUrlEdit').value.trim(); }
       renderNavigation(latestPortalData.navigation);
       $('immunityLink').href = latestPortalData.status.immunityUrl || '#';
       saveMsg.textContent = 'Инструкция сохранена.'; saveMsg.className = 'message success';
